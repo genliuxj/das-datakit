@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+import "header.proto";
+package foxglove;
+
+message COT {
+  repeated string observation = 1;
+  repeated string reasoning = 2;
+}
+
+message SegmentInfo {
+  string segment_id = 1;
+  double start_time_s = 2;
+  double end_time_s = 3;
+  string fine_label = 4;
+  string action = 5;
+  int32 start_frame = 6;
+  int32 end_frame = 7;
+  COT cot = 8;
+}
+
+message VideoAnnotation {
+  string video_id = 1;
+  string bold_mark = 2;
+  repeated SegmentInfo both_hands_segments = 3;
+  repeated SegmentInfo left_hand_segments = 4;
+  repeated SegmentInfo right_hand_segments = 5;
+  /** 场景技能树节点路径（与标注 JSON 字段 sst 一致） */
+  string sst = 6;
+  arnold.common.proto.Header header = 7;
+}

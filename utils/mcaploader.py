@@ -32,6 +32,8 @@ from pb2.CompressedImage_pb2 import CompressedImage
 from pb2.DepthInfo_pb2 import DepthInfo
 from pb2.PoseInFrame_pb2 import PoseInFrame
 from pb2.RobotInfo_pb2 import RobotInfo
+from pb2.VideoAnnotation_pb2 import VideoAnnotation
+from pb2.VideoAnnotationV2_pb2 import VideoAnnotationV2
 import pdb
 
 PROTO_MAPPING = {
@@ -50,6 +52,8 @@ PROTO_MAPPING = {
     "/robot0/sensor/magnetic_encoder": MagneticEncoderMeasurement,
     "/robot0/vio/eef_pose": PoseInFrame,
     "/robot0/sim/robot_info": RobotInfo,
+    "/robot0/annotation": VideoAnnotation,
+    "/robot0/annotation_v2": VideoAnnotationV2,
 
     "/robot1/sensor/camera0/compressed": CompressedImage,
     "/robot1/sensor/camera1/compressed": CompressedImage,
